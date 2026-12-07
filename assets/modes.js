@@ -5,8 +5,7 @@ globalThis.ZZZ_MODES = {
       "Attribute"
     ],
     "rows": [
-      6,
-      5
+      7
     ],
     "panels": [
       [
@@ -14,7 +13,7 @@ globalThis.ZZZ_MODES = {
         "Физ.",
         "Physical",
         "#cca76d",
-        "1071",
+        "1431",
         "assets/badges/attribute-200-0.webp"
       ],
       [
@@ -22,7 +21,7 @@ globalThis.ZZZ_MODES = {
         "Огонь",
         "Fire",
         "#d66751",
-        "1641",
+        "1601",
         "assets/badges/attribute-201-0.webp"
       ],
       [
@@ -30,7 +29,7 @@ globalThis.ZZZ_MODES = {
         "Лёд",
         "Ice",
         "#66abc7",
-        "1141",
+        "1091",
         "assets/badges/attribute-202-0.webp"
       ],
       [
@@ -54,7 +53,7 @@ globalThis.ZZZ_MODES = {
         "Эфир",
         "Ether",
         "#ac69ba",
-        "1031",
+        "1371",
         "assets/badges/attribute-205-0.webp"
       ],
       [
@@ -64,38 +63,6 @@ globalThis.ZZZ_MODES = {
         "#c5a167",
         "1581",
         "assets/badges/attribute-300-0.webp"
-      ],
-      [
-        "attribute-200-4",
-        "Остриё",
-        "Honed Edge",
-        "#bf8d59",
-        "1431",
-        "assets/badges/attribute-200-4.webp"
-      ],
-      [
-        "attribute-201-5",
-        "Первоискра",
-        "Genesis Flare",
-        "#d99050",
-        "1601",
-        "assets/badges/attribute-201-5.webp"
-      ],
-      [
-        "attribute-202-1",
-        "Мороз",
-        "Frost",
-        "#79a6c2",
-        "1091",
-        "assets/badges/attribute-202-1.webp"
-      ],
-      [
-        "attribute-205-2",
-        "Аура-тушь",
-        "Auric Ink",
-        "#cda642",
-        "1371",
-        "assets/badges/attribute-205-2.webp"
       ]
     ]
   },
@@ -104,17 +71,17 @@ globalThis.ZZZ_MODES = {
       "Фракция",
       "Faction"
     ],
+    "height": 1440,
     "rows": [
-      6,
-      6,
-      5
+      7,
+      7
     ],
     "panels": [
       [
         "faction-1",
         "«Хитрые зайцы»",
         "Cunning Hares",
-        "#cca76d",
+        "#c79859",
         "1011",
         "assets/badges/faction-1.webp"
       ],
@@ -122,7 +89,7 @@ globalThis.ZZZ_MODES = {
         "faction-2",
         "«Виктория»",
         "Victoria Housekeeping Co.",
-        "#d66751",
+        "#a36b67",
         "1141",
         "assets/badges/faction-2.webp"
       ],
@@ -130,7 +97,7 @@ globalThis.ZZZ_MODES = {
         "faction-3",
         "«Белобог»",
         "Belobog Heavy Industries",
-        "#66abc7",
+        "#658f9e",
         "1101",
         "assets/badges/faction-3.webp"
       ],
@@ -138,7 +105,7 @@ globalThis.ZZZ_MODES = {
         "faction-7",
         "Служба общественной безопасности Нью-Эриду",
         "New Eridu Public Security",
-        "#6681d2",
+        "#657dbe",
         "1241",
         "assets/badges/faction-7.webp"
       ],
@@ -146,7 +113,7 @@ globalThis.ZZZ_MODES = {
         "faction-5",
         "Вооружённые силы Нью-Эриду",
         "New Eridu Defense Force",
-        "#66aa81",
+        "#608f71",
         "1381",
         "assets/badges/faction-5.webp"
       ],
@@ -154,7 +121,7 @@ globalThis.ZZZ_MODES = {
         "faction-6",
         "Секция 6",
         "Hollow Special Operations Section 6",
-        "#ac69ba",
+        "#9276b6",
         "1091",
         "assets/badges/faction-6.webp"
       ],
@@ -162,7 +129,7 @@ globalThis.ZZZ_MODES = {
         "faction-4",
         "Сыны Калидона",
         "Sons of Calydon",
-        "#c5a167",
+        "#b09963",
         "1071",
         "assets/badges/faction-4.webp"
       ],
@@ -170,7 +137,7 @@ globalThis.ZZZ_MODES = {
         "faction-8",
         "«Созвездие Лиры»",
         "Stars of Lyra",
-        "#bf8d59",
+        "#b08a64",
         "1311",
         "assets/badges/faction-8.webp"
       ],
@@ -178,7 +145,7 @@ globalThis.ZZZ_MODES = {
         "faction-9",
         "«Пересмешники»",
         "Mockingbird",
-        "#d99050",
+        "#9970a3",
         "1291",
         "assets/badges/faction-9.webp"
       ],
@@ -186,7 +153,7 @@ globalThis.ZZZ_MODES = {
         "faction-10",
         "Школа горы Юнькуй",
         "Yunkui Summit",
-        "#79a6c2",
+        "#6997b2",
         "1371",
         "assets/badges/faction-10.webp"
       ],
@@ -194,7 +161,7 @@ globalThis.ZZZ_MODES = {
         "faction-11",
         "Хижина кошмаров",
         "Spook Shack",
-        "#cda642",
+        "#ae9354",
         "1411",
         "assets/badges/faction-11.webp"
       ],
@@ -202,7 +169,7 @@ globalThis.ZZZ_MODES = {
         "faction-13",
         "«Ангелы наваждения»",
         "Angels of Delusion",
-        "#9d8acd",
+        "#bd7f9e",
         "1511",
         "assets/badges/faction-13.webp"
       ],
@@ -215,36 +182,12 @@ globalThis.ZZZ_MODES = {
         "assets/badges/faction-12.webp"
       ],
       [
-        "faction-15",
-        "Фаэтон",
-        "Phaethon",
-        "#da7a75",
-        "1551",
-        "assets/badges/faction-15.webp"
-      ],
-      [
         "faction-16",
         "Розкелифер",
         "Roscaelifer",
         "#9daf55",
-        "1561",
+        "1601",
         "assets/badges/faction-16.webp"
-      ],
-      [
-        "faction-17",
-        "Круг Даата",
-        "Covenant of Dayat",
-        "#8e8ec6",
-        "1581",
-        "assets/badges/faction-17.webp"
-      ],
-      [
-        "faction-18",
-        "Неведомый предел",
-        "Unknown Realm",
-        "#67a8a2",
-        "1661",
-        "assets/badges/faction-18.webp"
       ]
     ]
   },

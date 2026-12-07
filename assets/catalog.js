@@ -10,16 +10,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-1"
-      ],
       "art": [
         "assets/art/1011.webp",
         "assets/portraits/1011.webp"
       ],
       "icons": [
         "assets/portraits/1011.webp"
-      ]
+      ],
+      "faction": "faction-1"
     },
     {
       "id": "1021",
@@ -31,16 +29,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-1"
-      ],
       "art": [
         "assets/art/1021.webp",
         "assets/portraits/1021.webp"
       ],
       "icons": [
         "assets/portraits/1021.webp"
-      ]
+      ],
+      "faction": "faction-1"
     },
     {
       "id": "1031",
@@ -52,16 +48,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-1"
-      ],
       "art": [
         "assets/art/1031.webp",
         "assets/portraits/1031.webp"
       ],
       "icons": [
         "assets/portraits/1031.webp"
-      ]
+      ],
+      "faction": "faction-1"
     },
     {
       "id": "1041",
@@ -73,16 +67,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-5"
-      ],
       "art": [
         "assets/art/1041.webp",
         "assets/portraits/1041.webp"
       ],
       "icons": [
         "assets/portraits/1041.webp"
-      ]
+      ],
+      "faction": "faction-5"
     },
     {
       "id": "1051",
@@ -94,16 +86,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-6",
-      "factions": [
-        "faction-11"
-      ],
       "art": [
         "assets/art/1051.webp",
         "assets/portraits/1051.webp"
       ],
       "icons": [
         "assets/portraits/1051.webp"
-      ]
+      ],
+      "faction": "faction-11"
     },
     {
       "id": "1061",
@@ -115,16 +105,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-2"
-      ],
       "art": [
         "assets/art/1061.webp",
         "assets/portraits/1061.webp"
       ],
       "icons": [
         "assets/portraits/1061.webp"
-      ]
+      ],
+      "faction": "faction-2"
     },
     {
       "id": "1071",
@@ -136,16 +124,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-5",
-      "factions": [
-        "faction-4"
-      ],
       "art": [
         "assets/art/1071.webp",
         "assets/portraits/1071.webp"
       ],
       "icons": [
         "assets/portraits/1071.webp"
-      ]
+      ],
+      "faction": "faction-4"
     },
     {
       "id": "1081",
@@ -157,16 +143,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-1"
-      ],
       "art": [
         "assets/art/1081.webp",
         "assets/portraits/1081.webp"
       ],
       "icons": [
         "assets/portraits/1081.webp"
-      ]
+      ],
+      "faction": "faction-1"
     },
     {
       "id": "1091",
@@ -176,18 +160,16 @@ globalThis.ZZZ_CATALOG = {
         "miyabi",
         "Hoshimi Miyabi"
       ],
-      "element": "attribute-202-1",
+      "element": "attribute-202-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-6"
-      ],
       "art": [
         "assets/art/1091.webp",
         "assets/portraits/1091.webp"
       ],
       "icons": [
         "assets/portraits/1091.webp"
-      ]
+      ],
+      "faction": "faction-6"
     },
     {
       "id": "1101",
@@ -199,16 +181,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-3"
-      ],
       "art": [
         "assets/art/1101.webp",
         "assets/portraits/1101.webp"
       ],
       "icons": [
         "assets/portraits/1101.webp"
-      ]
+      ],
+      "faction": "faction-3"
     },
     {
       "id": "1111",
@@ -220,16 +200,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-3"
-      ],
       "art": [
         "assets/art/1111.webp",
         "assets/portraits/1111.webp"
       ],
       "icons": [
         "assets/portraits/1111.webp"
-      ]
+      ],
+      "faction": "faction-3"
     },
     {
       "id": "1121",
@@ -241,16 +219,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-5",
-      "factions": [
-        "faction-3"
-      ],
       "art": [
         "assets/art/1121.webp",
         "assets/portraits/1121.webp"
       ],
       "icons": [
         "assets/portraits/1121.webp"
-      ]
+      ],
+      "faction": "faction-3"
     },
     {
       "id": "1131",
@@ -262,16 +238,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-6"
-      ],
       "art": [
         "assets/art/1131.webp",
         "assets/portraits/1131.webp"
       ],
       "icons": [
         "assets/portraits/1131.webp"
-      ]
+      ],
+      "faction": "faction-6"
     },
     {
       "id": "1141",
@@ -283,16 +257,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-2"
-      ],
       "art": [
         "assets/art/1141.webp",
         "assets/portraits/1141.webp"
       ],
       "icons": [
         "assets/portraits/1141.webp"
-      ]
+      ],
+      "faction": "faction-2"
     },
     {
       "id": "1151",
@@ -304,16 +276,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-4"
-      ],
       "art": [
         "assets/art/1151.webp",
         "assets/portraits/1151.webp"
       ],
       "icons": [
         "assets/portraits/1151.webp"
-      ]
+      ],
+      "faction": "faction-4"
     },
     {
       "id": "1161",
@@ -325,16 +295,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-4"
-      ],
       "art": [
         "assets/art/1161.webp",
         "assets/portraits/1161.webp"
       ],
       "icons": [
         "assets/portraits/1161.webp"
-      ]
+      ],
+      "faction": "faction-4"
     },
     {
       "id": "1171",
@@ -346,16 +314,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-4"
-      ],
       "art": [
         "assets/art/1171.webp",
         "assets/portraits/1171.webp"
       ],
       "icons": [
         "assets/portraits/1171.webp"
-      ]
+      ],
+      "faction": "faction-4"
     },
     {
       "id": "1181",
@@ -367,16 +333,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-3"
-      ],
       "art": [
         "assets/art/1181.webp",
         "assets/portraits/1181.webp"
       ],
       "icons": [
         "assets/portraits/1181.webp"
-      ]
+      ],
+      "faction": "faction-3"
     },
     {
       "id": "1191",
@@ -388,16 +352,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-2"
-      ],
       "art": [
         "assets/art/1191.webp",
         "assets/portraits/1191.webp"
       ],
       "icons": [
         "assets/portraits/1191.webp"
-      ]
+      ],
+      "faction": "faction-2"
     },
     {
       "id": "1201",
@@ -409,16 +371,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-6"
-      ],
       "art": [
         "assets/art/1201.webp",
         "assets/portraits/1201.webp"
       ],
       "icons": [
         "assets/portraits/1201.webp"
-      ]
+      ],
+      "faction": "faction-6"
     },
     {
       "id": "1211",
@@ -430,16 +390,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-2"
-      ],
       "art": [
         "assets/art/1211.webp",
         "assets/portraits/1211.webp"
       ],
       "icons": [
         "assets/portraits/1211.webp"
-      ]
+      ],
+      "faction": "faction-2"
     },
     {
       "id": "1221",
@@ -451,16 +409,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-6"
-      ],
       "art": [
         "assets/art/1221.webp",
         "assets/portraits/1221.webp"
       ],
       "icons": [
         "assets/portraits/1221.webp"
-      ]
+      ],
+      "faction": "faction-6"
     },
     {
       "id": "1241",
@@ -472,16 +428,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-7"
-      ],
       "art": [
         "assets/art/1241.webp",
         "assets/portraits/1241.webp"
       ],
       "icons": [
         "assets/portraits/1241.webp"
-      ]
+      ],
+      "faction": "faction-7"
     },
     {
       "id": "1251",
@@ -493,16 +447,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-7"
-      ],
       "art": [
         "assets/art/1251.webp",
         "assets/portraits/1251.webp"
       ],
       "icons": [
         "assets/portraits/1251.webp"
-      ]
+      ],
+      "faction": "faction-7"
     },
     {
       "id": "1261",
@@ -514,16 +466,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-7"
-      ],
       "art": [
         "assets/art/1261.webp",
         "assets/portraits/1261.webp"
       ],
       "icons": [
         "assets/portraits/1261.webp"
-      ]
+      ],
+      "faction": "faction-7"
     },
     {
       "id": "1271",
@@ -535,16 +485,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-5",
-      "factions": [
-        "faction-7"
-      ],
       "art": [
         "assets/art/1271.webp",
         "assets/portraits/1271.webp"
       ],
       "icons": [
         "assets/portraits/1271.webp"
-      ]
+      ],
+      "faction": "faction-7"
     },
     {
       "id": "1281",
@@ -556,16 +504,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-4"
-      ],
       "art": [
         "assets/art/1281.webp",
         "assets/portraits/1281.webp"
       ],
       "icons": [
         "assets/portraits/1281.webp"
-      ]
+      ],
+      "faction": "faction-4"
     },
     {
       "id": "1291",
@@ -577,16 +523,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-9"
-      ],
       "art": [
         "assets/art/1291.webp",
         "assets/portraits/1291.webp"
       ],
       "icons": [
         "assets/portraits/1291.webp"
-      ]
+      ],
+      "faction": "faction-9"
     },
     {
       "id": "1301",
@@ -598,16 +542,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-5"
-      ],
       "art": [
         "assets/art/1301.webp",
         "assets/portraits/1301.webp"
       ],
       "icons": [
         "assets/portraits/1301.webp"
-      ]
+      ],
+      "faction": "faction-5"
     },
     {
       "id": "1311",
@@ -619,16 +561,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-8"
-      ],
       "art": [
         "assets/art/1311.webp",
         "assets/portraits/1311.webp"
       ],
       "icons": [
         "assets/portraits/1311.webp"
-      ]
+      ],
+      "faction": "faction-8"
     },
     {
       "id": "1321",
@@ -640,16 +580,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-8"
-      ],
       "art": [
         "assets/art/1321.webp",
         "assets/portraits/1321.webp"
       ],
       "icons": [
         "assets/portraits/1321.webp"
-      ]
+      ],
+      "faction": "faction-8"
     },
     {
       "id": "1331",
@@ -661,16 +599,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-9"
-      ],
       "art": [
         "assets/art/1331.webp",
         "assets/portraits/1331.webp"
       ],
       "icons": [
         "assets/portraits/1331.webp"
-      ]
+      ],
+      "faction": "faction-9"
     },
     {
       "id": "1341",
@@ -682,16 +618,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-5",
-      "factions": [
-        "faction-12"
-      ],
       "art": [
         "assets/art/1341.webp",
         "assets/portraits/1341.webp"
       ],
       "icons": [
         "assets/portraits/1341.webp"
-      ]
+      ],
+      "faction": "faction-12"
     },
     {
       "id": "1351",
@@ -703,16 +637,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-4"
-      ],
       "art": [
         "assets/art/1351.webp",
         "assets/portraits/1351.webp"
       ],
       "icons": [
         "assets/portraits/1351.webp"
-      ]
+      ],
+      "faction": "faction-4"
     },
     {
       "id": "1361",
@@ -724,16 +656,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-5"
-      ],
       "art": [
         "assets/art/1361.webp",
         "assets/portraits/1361.webp"
       ],
       "icons": [
         "assets/portraits/1361.webp"
-      ]
+      ],
+      "faction": "faction-5"
     },
     {
       "id": "1371",
@@ -743,18 +673,16 @@ globalThis.ZZZ_CATALOG = {
         "yixuan",
         "Yixuan"
       ],
-      "element": "attribute-205-2",
+      "element": "attribute-205-0",
       "specialty": "specialty-6",
-      "factions": [
-        "faction-10"
-      ],
       "art": [
         "assets/art/1371.webp",
         "assets/portraits/1371.webp"
       ],
       "icons": [
         "assets/portraits/1371.webp"
-      ]
+      ],
+      "faction": "faction-10"
     },
     {
       "id": "1381",
@@ -766,16 +694,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-5"
-      ],
       "art": [
         "assets/art/1381.webp",
         "assets/portraits/1381.webp"
       ],
       "icons": [
         "assets/portraits/1381.webp"
-      ]
+      ],
+      "faction": "faction-5"
     },
     {
       "id": "1391",
@@ -787,16 +713,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-10"
-      ],
       "art": [
         "assets/art/1391.webp",
         "assets/portraits/1391.webp"
       ],
       "icons": [
         "assets/portraits/1391.webp"
-      ]
+      ],
+      "faction": "faction-10"
     },
     {
       "id": "1401",
@@ -808,16 +732,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-11"
-      ],
       "art": [
         "assets/art/1401.webp",
         "assets/portraits/1401.webp"
       ],
       "icons": [
         "assets/portraits/1401.webp"
-      ]
+      ],
+      "faction": "faction-11"
     },
     {
       "id": "1411",
@@ -829,16 +751,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-11"
-      ],
       "art": [
         "assets/art/1411.webp",
         "assets/portraits/1411.webp"
       ],
       "icons": [
         "assets/portraits/1411.webp"
-      ]
+      ],
+      "faction": "faction-11"
     },
     {
       "id": "1421",
@@ -850,16 +770,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-5",
-      "factions": [
-        "faction-10"
-      ],
       "art": [
         "assets/art/1421.webp",
         "assets/portraits/1421.webp"
       ],
       "icons": [
         "assets/portraits/1421.webp"
-      ]
+      ],
+      "faction": "faction-10"
     },
     {
       "id": "1431",
@@ -869,18 +787,16 @@ globalThis.ZZZ_CATALOG = {
         "ye shunguang",
         "Ye Shunguang"
       ],
-      "element": "attribute-200-4",
+      "element": "attribute-200-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-10"
-      ],
       "art": [
         "assets/art/1431.webp",
         "assets/portraits/1431.webp"
       ],
       "icons": [
         "assets/portraits/1431.webp"
-      ]
+      ],
+      "faction": "faction-10"
     },
     {
       "id": "1441",
@@ -892,16 +808,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-6",
-      "factions": [
-        "faction-11"
-      ],
       "art": [
         "assets/art/1441.webp",
         "assets/portraits/1441.webp"
       ],
       "icons": [
         "assets/portraits/1441.webp"
-      ]
+      ],
+      "faction": "faction-11"
     },
     {
       "id": "1451",
@@ -913,16 +827,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-11"
-      ],
       "art": [
         "assets/art/1451.webp",
         "assets/portraits/1451.webp"
       ],
       "icons": [
         "assets/portraits/1451.webp"
-      ]
+      ],
+      "faction": "faction-11"
     },
     {
       "id": "1461",
@@ -934,16 +846,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-5"
-      ],
       "art": [
         "assets/art/1461.webp",
         "assets/portraits/1461.webp"
       ],
       "icons": [
         "assets/portraits/1461.webp"
-      ]
+      ],
+      "faction": "faction-5"
     },
     {
       "id": "1471",
@@ -955,16 +865,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-6",
-      "factions": [
-        "faction-12"
-      ],
       "art": [
         "assets/art/1471.webp",
         "assets/portraits/1471.webp"
       ],
       "icons": [
         "assets/portraits/1471.webp"
-      ]
+      ],
+      "faction": "faction-12"
     },
     {
       "id": "1481",
@@ -976,16 +884,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-12"
-      ],
       "art": [
         "assets/art/1481.webp",
         "assets/portraits/1481.webp"
       ],
       "icons": [
         "assets/portraits/1481.webp"
-      ]
+      ],
+      "faction": "faction-12"
     },
     {
       "id": "1491",
@@ -997,16 +903,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-4",
-      "factions": [
-        "faction-13"
-      ],
       "art": [
         "assets/art/1491.webp",
         "assets/portraits/1491.webp"
       ],
       "icons": [
         "assets/portraits/1491.webp"
-      ]
+      ],
+      "faction": "faction-13"
     },
     {
       "id": "1501",
@@ -1018,16 +922,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-13"
-      ],
       "art": [
         "assets/art/1501.webp",
         "assets/portraits/1501.webp"
       ],
       "icons": [
         "assets/portraits/1501.webp"
-      ]
+      ],
+      "faction": "faction-13"
     },
     {
       "id": "1511",
@@ -1039,16 +941,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-13"
-      ],
       "art": [
         "assets/art/1511.webp",
         "assets/portraits/1511.webp"
       ],
       "icons": [
         "assets/portraits/1511.webp"
-      ]
+      ],
+      "faction": "faction-13"
     },
     {
       "id": "1521",
@@ -1060,16 +960,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-7"
-      ],
       "art": [
         "assets/art/1521.webp",
         "assets/portraits/1521.webp"
       ],
       "icons": [
         "assets/portraits/1521.webp"
-      ]
+      ],
+      "faction": "faction-7"
     },
     {
       "id": "1531",
@@ -1081,16 +979,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-200-0",
       "specialty": "specialty-6",
-      "factions": [
-        "faction-1"
-      ],
       "art": [
         "assets/art/1531.webp",
         "assets/portraits/1531.webp"
       ],
       "icons": [
         "assets/portraits/1531.webp"
-      ]
+      ],
+      "faction": "faction-1"
     },
     {
       "id": "1541",
@@ -1102,16 +998,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-12"
-      ],
       "art": [
         "assets/art/1541.webp",
         "assets/portraits/1541.webp"
       ],
       "icons": [
         "assets/portraits/1541.webp"
-      ]
+      ],
+      "faction": "faction-12"
     },
     {
       "id": "1551",
@@ -1123,16 +1017,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-15"
-      ],
       "art": [
         "assets/art/1551.webp",
         "assets/portraits/1551.webp"
       ],
       "icons": [
         "assets/portraits/1551.webp"
-      ]
+      ],
+      "faction": null
     },
     {
       "id": "1561",
@@ -1144,16 +1036,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-204-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-16"
-      ],
       "art": [
         "assets/art/1561.webp",
         "assets/portraits/1561.webp"
       ],
       "icons": [
         "assets/portraits/1561.webp"
-      ]
+      ],
+      "faction": "faction-16"
     },
     {
       "id": "1571",
@@ -1165,16 +1055,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-16"
-      ],
       "art": [
         "assets/art/1571.webp",
         "assets/portraits/1571.webp"
       ],
       "icons": [
         "assets/portraits/1571.webp"
-      ]
+      ],
+      "faction": "faction-16"
     },
     {
       "id": "1581",
@@ -1186,17 +1074,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-300-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-17",
-        "faction-11"
-      ],
       "art": [
         "assets/art/1581.webp",
         "assets/portraits/1581.webp"
       ],
       "icons": [
         "assets/portraits/1581.webp"
-      ]
+      ],
+      "faction": "faction-16"
     },
     {
       "id": "1591",
@@ -1208,16 +1093,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-202-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-16"
-      ],
       "art": [
         "assets/art/1591.webp",
         "assets/portraits/1591.webp"
       ],
       "icons": [
         "assets/portraits/1591.webp"
-      ]
+      ],
+      "faction": "faction-16"
     },
     {
       "id": "1601",
@@ -1227,18 +1110,16 @@ globalThis.ZZZ_CATALOG = {
         "sunbringer",
         "Sunbringer"
       ],
-      "element": "attribute-201-5",
+      "element": "attribute-201-0",
       "specialty": "specialty-7",
-      "factions": [
-        "faction-16"
-      ],
       "art": [
         "assets/art/1601.webp",
         "assets/portraits/1601.webp"
       ],
       "icons": [
         "assets/portraits/1601.webp"
-      ]
+      ],
+      "faction": "faction-16"
     },
     {
       "id": "1611",
@@ -1250,16 +1131,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-203-0",
       "specialty": "specialty-7",
-      "factions": [
-        "faction-16"
-      ],
       "art": [
         "assets/art/1611.webp",
         "assets/portraits/1611.webp"
       ],
       "icons": [
         "assets/portraits/1611.webp"
-      ]
+      ],
+      "faction": "faction-16"
     },
     {
       "id": "1621",
@@ -1271,16 +1150,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-204-0",
       "specialty": "specialty-2",
-      "factions": [
-        "faction-16"
-      ],
       "art": [
         "assets/art/1621.webp",
         "assets/portraits/1621.webp"
       ],
       "icons": [
         "assets/portraits/1621.webp"
-      ]
+      ],
+      "faction": "faction-16"
     },
     {
       "id": "1631",
@@ -1292,16 +1169,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-204-0",
       "specialty": "specialty-1",
-      "factions": [
-        "faction-7"
-      ],
       "art": [
         "assets/art/1631.webp",
         "assets/portraits/1631.webp"
       ],
       "icons": [
         "assets/portraits/1631.webp"
-      ]
+      ],
+      "faction": "faction-7"
     },
     {
       "id": "1641",
@@ -1313,16 +1188,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-201-0",
       "specialty": "specialty-3",
-      "factions": [
-        "faction-12"
-      ],
       "art": [
         "assets/art/1641.webp",
         "assets/portraits/1641.webp"
       ],
       "icons": [
         "assets/portraits/1641.webp"
-      ]
+      ],
+      "faction": "faction-12"
     },
     {
       "id": "1661",
@@ -1334,16 +1207,14 @@ globalThis.ZZZ_CATALOG = {
       ],
       "element": "attribute-205-0",
       "specialty": "specialty-5",
-      "factions": [
-        "faction-18"
-      ],
       "art": [
         "assets/art/1661.webp",
         "assets/portraits/1661.webp"
       ],
       "icons": [
         "assets/portraits/1661.webp"
-      ]
+      ],
+      "faction": null
     }
   ]
 };
