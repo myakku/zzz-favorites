@@ -88,6 +88,8 @@ let missing = [];
 const t = () => copy[lang];
 const panels = () => modes[mode].panels;
 const panelName = id => panels().find(panel=>panel[0]===id)[lang==='ru'?1:2];
+const panelAttribute = id => mode === 'elements' ? byId.get(selection[id])?.specialAttribute : undefined;
+const posterPanelName = id => panelAttribute(id)?.[lang] ?? panelName(id);
 function belongs(character,type,id) {
   if (type === 'elements') return character?.element === id;
   if (type === 'factions') return character?.faction === id;
@@ -406,7 +408,7 @@ function drawPanel(index, art, icon) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const lines = [''];
-  for (const word of panelName(id).split(' ')) {
+  for (const word of posterPanelName(id).split(' ')) {
     const last = lines.length-1;
     const joined = lines[last] ? lines[last]+' '+word : word;
     if (lines[last] && ctx.measureText(joined).width > maxLabel) lines.push(word);
@@ -485,7 +487,7 @@ function panelButton([id,,,color],preview) {
   button.style.setProperty('--accent',color);
   button.setAttribute('aria-pressed',String(id===active));
   if (preview) {
-    button.setAttribute('aria-label',panelName(id));
+    button.setAttribute('aria-label',posterPanelName(id));
     button.onclick = ()=>{
       setActive(id,true);
       $('picker').scrollIntoView({block:'nearest'});
@@ -598,8 +600,9 @@ function renderModes() {
   }));
 }
 
-function loadBadge([,,,,,src]) {
-  return src ? imageFrom(src).catch(()=>null) : null;
+function loadBadge([id,,,,,src]) {
+  const icon = panelAttribute(id)?.icon ?? src;
+  return icon ? imageFrom(icon).catch(()=>null) : null;
 }
 $('search').addEventListener('input',renderPicker);
 for (const input of cropInputs) {

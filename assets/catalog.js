@@ -195,7 +195,12 @@ globalThis.ZZZ_CATALOG = {
             0.095
           ]
         }
-      ]
+      ],
+      "specialAttribute": {
+        "ru": "Мороз",
+        "en": "Frost",
+        "icon": "assets/badges/attribute-202-1.webp"
+      }
     },
     {
       "id": "1101",
@@ -786,7 +791,12 @@ globalThis.ZZZ_CATALOG = {
             0.12
           ]
         }
-      ]
+      ],
+      "specialAttribute": {
+        "ru": "Аура-тушь",
+        "en": "Auric Ink",
+        "icon": "assets/badges/attribute-205-2.webp"
+      }
     },
     {
       "id": "1381",
@@ -952,7 +962,12 @@ globalThis.ZZZ_CATALOG = {
             0.1
           ]
         }
-      ]
+      ],
+      "specialAttribute": {
+        "ru": "Остриё",
+        "en": "Honed Edge",
+        "icon": "assets/badges/attribute-200-4.webp"
+      }
     },
     {
       "id": "1441",
@@ -1434,7 +1449,12 @@ globalThis.ZZZ_CATALOG = {
             0.12
           ]
         }
-      ]
+      ],
+      "specialAttribute": {
+        "ru": "Первоискра",
+        "en": "Genesis Flare",
+        "icon": "assets/badges/attribute-201-5.webp"
+      }
     },
     {
       "id": "1611",
