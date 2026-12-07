@@ -60,7 +60,7 @@ globalThis.ZZZ_MODES = {
         "attribute-300-0",
         "Люмен",
         "Lumiflux",
-        "#c5a167",
+        "#c470a3",
         "1581",
         "assets/badges/attribute-300-0.webp"
       ]
