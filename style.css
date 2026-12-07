@@ -34,3 +34,11 @@ input[type=search]{max-width:100%;padding:8px 10px;border:1px solid var(--border
 .modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .modes button{min-width:94px;background:var(--surface);font-size:13px;font-weight:650}
 .modes button[aria-pressed=true]{color:var(--ui-accent);border-color:var(--ui-accent);background:#3b3e20}
+
+.top{gap:12px;padding-block:10px}
+.project-nav{display:flex;align-items:center;flex-wrap:wrap;column-gap:clamp(22px,3vw,44px);row-gap:7px}
+.project-nav a{color:var(--muted);font-size:11px;letter-spacing:.11em;font-weight:650;text-decoration:none;padding-block:4px;white-space:nowrap}
+.project-nav a:hover,.project-nav a:focus-visible{color:var(--ui-accent);text-decoration:underline;text-underline-offset:4px}
+.project-nav .brand,.game-version{white-space:nowrap}
+.languages{flex:none}
+.game-version{font-variant-numeric:tabular-nums}

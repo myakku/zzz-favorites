@@ -11,7 +11,11 @@
 <script defer src="app.js"></script>
 </head>
 <body>
-<header class="top"><div class="brand"><span aria-hidden="true">↯</span> ZENLESS ZONE ZERO</div><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div></header>
+<header class="top"><nav class="project-nav" aria-label="Favorites">
+<span class="brand" aria-current="page"><span aria-hidden="true">↯</span> ZZZ FAVORITES</span>
+<a href="https://myakku.github.io/genshin-favorites/">GENSHIN FAVORITES</a>
+<a href="https://myakku.github.io/hsr-favorites/">HSR FAVORITES</a>
+</nav><div class="languages" role="group" aria-label="Language"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button></div></header>
 <main>
 <section class="intro">
 <div><h1>Favorite Character <em>Maker</em></h1><p id="subtitle"></p></div>
@@ -37,6 +41,6 @@
 <div id="choices"></div>
 <div class="picker-footer"><span id="status" role="status"></span><div><button id="upload" type="button"></button><input id="file" type="file" accept="image/png,image/webp" hidden><button id="clear" type="button"></button></div></div>
 </section>
-<footer><span id="legal"></span><span>ZZZ 3.4</span></footer>
+<footer><span id="legal"></span><span class="game-version">ZZZ 3.4</span></footer>
 </main>
 </body></html>
