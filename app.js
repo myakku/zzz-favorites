@@ -13,7 +13,7 @@ const copy = {
     readError:'Не удалось открыть изображение. Выбери PNG или WebP.', uploaded:'Свой арт действует до перезагрузки.',
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
-    outfit:'Сплэш-арт', original:'Оригинал', customArt:'Загруженное изображение',
+    form:'Форма', outfit:'Сплэш-арт', original:'Оригинал', customArt:'Загруженное изображение',
     preview:'Предпросмотр коллажа', blank:'СВОБОДНО'
   },
   en:{
@@ -25,7 +25,7 @@ const copy = {
     readError:'Could not open the image. Choose a PNG or WebP.', uploaded:'Custom art lasts until you reload.',
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
-    outfit:'Splash art', original:'Original', customArt:'Uploaded image',
+    form:'Form', outfit:'Splash art', original:'Original', customArt:'Uploaded image',
     preview:'Collage preview', blank:'EMPTY'
   }
 };
@@ -55,6 +55,8 @@ const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' 
   ? saved.adjustments : {};
 const outfitSelections = saved?.outfitSelections && typeof saved.outfitSelections === 'object' && !Array.isArray(saved.outfitSelections)
   ? saved.outfitSelections : {};
+const formSelections = saved?.formSelections && typeof saved.formSelections === 'object' && !Array.isArray(saved.formSelections)
+  ? saved.formSelections : {};
 const cropInputs = ['crop-x','crop-y','crop-zoom'].map($);
 const autoFrame = [0,0,100];
 const custom = new Map();
@@ -101,7 +103,7 @@ function characterName(character,language = lang) {
 const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
 
 function persist() {
-  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections,formSelections})); } catch {}
 }
 function characterKey(element) {
   return element + ':' + selection[element];
@@ -110,9 +112,18 @@ function selectedOutfit(element) {
   const character = byId.get(selection[element]);
   return character?.outfits?.find(outfit=>outfit.id===outfitSelections[characterKey(element)]);
 }
+function selectedForm(element) {
+  const forms = byId.get(selection[element])?.forms;
+  return forms?.find(form=>form.id===formSelections[characterKey(element)]) ?? forms?.[0];
+}
 function cropKey(element) {
-  const variant = custom.has(element) ? 'custom' : selectedOutfit(element)?.id;
-  return characterKey(element) + (variant ? ':' + variant : '');
+  const key = characterKey(element);
+  if (custom.has(element)) return key + ':custom';
+  const form = selectedForm(element);
+  const variant = selectedOutfit(element)?.id;
+  const defaultForm = byId.get(selection[element])?.forms?.[0];
+  const formSuffix = form && form!==defaultForm ? ':form-' + form.id : '';
+  return key + formSuffix + (variant ? ':' + variant : '');
 }
 function adjustment(element) {
   const values = adjustments[cropKey(element)];
@@ -127,8 +138,13 @@ function renderCropControls() {
   $('crop-title').textContent = t().crop + ' · ' + (character ? characterName(character) : panelName(active));
   $('crop-fields').disabled = !character;
   const outfits = character?.outfits ?? [];
+  const forms = character?.forms ?? [];
   const uploaded = custom.has(active);
   $('outfit-control').hidden = !outfits.length && !uploaded;
+  $('form-control').hidden = forms.length < 2;
+  $('art-controls').hidden = $('outfit-control').hidden && $('form-control').hidden;
+  $('form').replaceChildren(...forms.map(form=>new Option(form[lang],form.id)));
+  $('form').value = selectedForm(active)?.id ?? '';
   $('outfit').replaceChildren(
     new Option(t().original,''),
     ...outfits.map(outfit=>new Option(outfit[lang],outfit.id)),
@@ -159,11 +175,12 @@ function imageFrom(src) {
   }
   return imageCache.get(src);
 }
-async function resolveArt(character,outfit) {
-  if (outfit) {
+async function resolveArt(character,outfit,form) {
+  const variant = outfit ? form?.outfits?.[outfit.id] ?? outfit : form?.original;
+  if (variant) {
     try {
-      const image = await imageFrom(outfit.art);
-      return {image,face:outfit.face ?? inferCrop(image)};
+      const image = await imageFrom(variant.art);
+      return {image,face:variant.face ?? inferCrop(image)};
     } catch { return null; }
   }
   for (const src of character.art) {
@@ -452,7 +469,7 @@ async function paint() {
     const [id] = panel;
     const character = byId.get(selection[id]);
     const [art,icon] = await Promise.all([
-      custom.get(id) ?? (character ? resolveArt(character,selectedOutfit(id)) : null), loadBadge(panel)
+      custom.get(id) ?? (character ? resolveArt(character,selectedOutfit(id),selectedForm(id)) : null), loadBadge(panel)
     ]);
     return {art,icon,character};
   })).then(results => {
@@ -559,6 +576,7 @@ function renderPicker() {
 }
 function localize() {
   document.documentElement.lang = lang;
+  $('form-label').textContent = t().form;
   $('outfit-label').textContent = t().outfit;
   const height = modes[mode].height ?? 1080;
   if (canvas.height !== height) canvas.height = height;
@@ -631,6 +649,16 @@ $('outfit').onchange=()=>{
   renderCropControls();
   paint();
 };
+$('form').onchange=()=>{
+  const value = $('form').value;
+  if (!value) return;
+  custom.delete(active);
+  formSelections[characterKey(active)] = value;
+  actionMessage='';
+  persist();
+  renderCropControls();
+  paint();
+};
 $('clear').onclick=()=>{
   selection[active]=null;
   custom.delete(active);
@@ -648,12 +676,13 @@ $('file').onchange=async ()=>{
   const id = active;
   const selected = selection[id];
   const outfit = selectedOutfit(id);
+  const form = selectedForm(id);
   const uploadMode = mode;
   const url = URL.createObjectURL(file);
   try {
     if (!['image/png','image/webp'].includes(file.type)) throw new Error('Unsupported art');
     const image = await imageFrom(url);
-    if (selection[id]!==selected || selectedOutfit(id)!==outfit) return;
+    if (selection[id]!==selected || selectedOutfit(id)!==outfit || selectedForm(id)!==form) return;
     custom.set(id,{image});
     if (uploadMode===mode) {
       if (id===active) renderCropControls();

@@ -42,6 +42,7 @@ input[type=search]{max-width:100%;padding:8px 10px;border:1px solid var(--border
 .project-nav .brand,.game-version{white-space:nowrap}
 .languages{flex:none}
 .game-version{font-variant-numeric:tabular-nums}
-.crop-controls .outfit-control{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:0 13px 10px}
-.outfit-control select{min-width:0;max-width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--page);color:var(--text);font:inherit}
-.outfit-control select:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}
+.art-controls{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 13px 10px}
+.art-control{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
+.art-control select{min-width:0;max-width:100%;padding:5px 8px;border:1px solid var(--border);border-radius:7px;background:var(--page);color:var(--text);font:inherit}
+.art-control select:focus-visible{outline:2px solid var(--ui-accent);outline-offset:2px}

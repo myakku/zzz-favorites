@@ -1454,7 +1454,60 @@ globalThis.ZZZ_CATALOG = {
         "ru": "Первоискра",
         "en": "Genesis Flare",
         "icon": "assets/badges/attribute-201-5.webp"
-      }
+      },
+      "forms": [
+        {
+          "id": "1601",
+          "ru": "Эльдреда",
+          "en": "Eldreda"
+        },
+        {
+          "id": "1602",
+          "ru": "Линдверна",
+          "en": "Lindverne",
+          "original": {
+            "art": "assets/forms/1602.webp",
+            "face": [
+              0.53,
+              0.19,
+              0.12
+            ]
+          },
+          "outfits": {
+            "3116011": {
+              "art": "assets/forms/3116021.webp",
+              "face": [
+                0.39,
+                0.19,
+                0.17
+              ]
+            }
+          }
+        },
+        {
+          "id": "1603",
+          "ru": "Драцена",
+          "en": "Dracaene",
+          "original": {
+            "art": "assets/forms/1603.webp",
+            "face": [
+              0.34,
+              0.105,
+              0.12
+            ]
+          },
+          "outfits": {
+            "3116011": {
+              "art": "assets/forms/3116031.webp",
+              "face": [
+                0.66,
+                0.15,
+                0.17
+              ]
+            }
+          }
+        }
+      ]
     },
     {
       "id": "1611",
