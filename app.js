@@ -13,7 +13,7 @@ const copy = {
     readError:'Не удалось открыть изображение. Выбери PNG или WebP.', uploaded:'Свой арт действует до перезагрузки.',
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
-    preview:'Предпросмотр коллажа', regionGuide:'С учётом сюжетных связей', blank:'СВОБОДНО'
+    preview:'Предпросмотр коллажа', blank:'СВОБОДНО'
   },
   en:{
     subtitle:'Build a collage of your favorite characters.', modeLabel:'Collage mode', categoryLabel:'Categories',
@@ -24,18 +24,19 @@ const copy = {
     readError:'Could not open the image. Choose a PNG or WebP.', uploaded:'Custom art lasts until you reload.',
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
-    preview:'Collage preview', regionGuide:'Includes story affiliations', blank:'EMPTY'
+    preview:'Collage preview', blank:'EMPTY'
   }
 };
 const $ = id => document.getElementById(id);
 const canvas = $('poster');
 const ctx = canvas.getContext('2d');
-const layout = {margin:21,gap:12,top:21,height:1010,radius:31};
+const layout = {margin:21,gap:12,top:21,footer:49,radius:31};
 const key = 'zzz-favorites-v1';
 let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
 let lang = saved?.lang === 'en' ? 'en' : 'ru';
-let mode = Object.hasOwn(modes,saved?.mode) ? saved.mode : 'elements';
+const savedMode = saved?.mode === 'seasons' ? 'factions' : saved?.mode;
+let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
 const activeByMode = Object.fromEntries(Object.entries(modes).map(([id,{panels}])=>[
   id, panels.some(([panel])=>panel===savedActive[id]) ? savedActive[id] : panels[0][0]
@@ -63,7 +64,7 @@ const panels = () => modes[mode].panels;
 const panelName = id => panels().find(panel=>panel[0]===id)[lang==='ru'?1:2];
 function belongs(character,type,id) {
   if (type === 'elements') return character?.element === id;
-  if (type === 'factions') return character?.factions.includes(id);
+  if (type === 'factions') return character?.faction === id;
   return character?.specialty === id;
 }
 function characterName(character,language = lang) {
@@ -212,7 +213,7 @@ function panelBounds(index) {
   const row = rows.findIndex((count,i)=>index < rows.slice(0,i+1).reduce((a,b)=>a+b,0));
   const column = index - rows.slice(0,row).reduce((a,b)=>a+b,0);
   const step = (canvas.width - 2*layout.margin + layout.gap)/rows[row];
-  const height = (layout.height - layout.gap*(rows.length-1))/rows.length;
+  const height = (canvas.height - layout.top - layout.footer - layout.gap*(rows.length-1))/rows.length;
   const x = Math.round(layout.margin + column*step);
   return {
     x, y:layout.top + row*(height + layout.gap),
@@ -322,7 +323,7 @@ async function paint() {
     ctx.font = '600 23px system-ui';
     ctx.fillStyle = '#f0f3db';
     ctx.textAlign = 'right';
-    ctx.fillText(site,canvas.width-layout.margin,1064);
+    ctx.fillText(site,canvas.width-layout.margin,canvas.height-16);
     ctx.restore();
     missing = results.flatMap(({character,art})=>character && !art ? [character] : []);
     ready = true;
@@ -370,7 +371,7 @@ function renderPicker() {
     return button;
   }));
   const available = catalog.filter(character=>belongs(character,mode,active));
-  $('picker-detail').textContent = t().detail(panelName(active),available.length) + (mode==='factions' ? ' · ' + t().regionGuide : '');
+  $('picker-detail').textContent = t().detail(panelName(active),available.length);
   $('clear').disabled = !selection[active];
   $('upload').disabled = !selection[active];
   const query = matchName($('search').value.trim());
@@ -416,6 +417,10 @@ function renderPicker() {
 }
 function localize() {
   document.documentElement.lang = lang;
+  const height = modes[mode].height ?? 1080;
+  if (canvas.height !== height) canvas.height = height;
+  canvas.parentElement.style.aspectRatio = canvas.width + ' / ' + canvas.height;
+  $('poster-size').textContent = 'PNG / ' + canvas.width + ' × ' + canvas.height;
   for (const [id,label] of Object.entries({
     subtitle:'subtitle','download-label':'download','picker-title':'picker','search-label':'search',
     upload:'upload',clear:'clear',legal:'legal',
@@ -514,6 +519,7 @@ $('download').onclick=()=>{
   if (!ready || exporting) return;
   exporting=true;
   const fileMode=mode;
+  const fileSize=canvas.width+'x'+canvas.height;
   updateStatus();
   try {
     canvas.toBlob(blob=>{
@@ -521,7 +527,7 @@ $('download').onclick=()=>{
         const url=URL.createObjectURL(blob);
         const link=document.createElement('a');
         link.href=url;
-        link.download='zzz-favorites-'+fileMode+'-1920x1080.png';
+        link.download='zzz-favorites-'+fileMode+'-'+fileSize+'.png';
         document.body.append(link);
         link.click();
         link.remove();
