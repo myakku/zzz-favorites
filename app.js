@@ -60,7 +60,7 @@ const splashFaces = {
   1011:[.68,.12,.11], 1031:[.77,.15,.13], 1071:[.58,.16,.12],
   1091:[.50,.20,.10], 1101:[.52,.21,.11], 1141:[.52,.16,.10],
   1191:[.61,.14,.10], 1241:[.53,.14,.12], 1291:[.64,.12,.10],
-  1311:[.44,.14,.10], 1371:[.57,.12,.10], 1381:[.51,.13,.11],
+  1311:[.44,.14,.10], 1341:[.362,.30,.13], 1371:[.57,.12,.10], 1381:[.51,.13,.11],
   1411:[.55,.28,.10], 1431:[.52,.17,.10], 1511:[.69,.22,.11],
   1561:[.54,.18,.11], 1581:[.51,.12,.05], 1601:[.59,.22,.11],
   1641:[.35,.16,.10]
@@ -289,6 +289,21 @@ function drawPanel(index, art, icon) {
   gradient.addColorStop(1,'#181821');
   ctx.fillStyle = gradient;
   ctx.fillRect(x,y,width,height);
+
+  const stripeDepth = height*.47;
+  const stripeSlant = stripeDepth*.72;
+  const stripeTint = ctx.createLinearGradient(0,y,0,y+stripeDepth);
+  stripeTint.addColorStop(0,'#ffffff0d');
+  stripeTint.addColorStop(.33,'#ffffff29');
+  stripeTint.addColorStop(1,'#ffffff00');
+  ctx.beginPath();
+  for (let offset=-stripeSlant;offset<width;offset+=19) {
+    ctx.moveTo(x+offset,y);
+    ctx.lineTo(x+offset+stripeSlant,y+stripeDepth);
+  }
+  ctx.strokeStyle = stripeTint;
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
 
   const character = byId.get(selection[id]);
   if (art) {
