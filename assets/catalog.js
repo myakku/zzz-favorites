@@ -55,7 +55,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1031.webp"
       ],
-      "faction": "faction-1"
+      "faction": "faction-1",
+      "outfits": [
+        {
+          "id": "3110311",
+          "en": "Cunning Cutie",
+          "ru": "Модная зайка",
+          "art": "assets/outfits/3110311.webp",
+          "face": [
+            0.41,
+            0.13,
+            0.12
+          ]
+        }
+      ]
     },
     {
       "id": "1041",
@@ -169,7 +182,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1091.webp"
       ],
-      "faction": "faction-6"
+      "faction": "faction-6",
+      "outfits": [
+        {
+          "id": "3110911",
+          "en": "Dignified Blossom",
+          "ru": "Цветок под инеем",
+          "art": "assets/outfits/3110911.webp",
+          "face": [
+            0.51,
+            0.19,
+            0.095
+          ]
+        }
+      ]
     },
     {
       "id": "1101",
@@ -283,7 +309,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1151.webp"
       ],
-      "faction": "faction-4"
+      "faction": "faction-4",
+      "outfits": [
+        {
+          "id": "3111511",
+          "en": "Princess on Holiday",
+          "ru": "Принцесса на каникулах",
+          "art": "assets/outfits/3111511.webp",
+          "face": [
+            0.63,
+            0.18,
+            0.13
+          ]
+        }
+      ]
     },
     {
       "id": "1161",
@@ -359,7 +398,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1191.webp"
       ],
-      "faction": "faction-2"
+      "faction": "faction-2",
+      "outfits": [
+        {
+          "id": "3111911",
+          "en": "On Campus",
+          "ru": "Снова в школу",
+          "art": "assets/outfits/3111911.webp",
+          "face": [
+            0.43,
+            0.13,
+            0.1
+          ]
+        }
+      ]
     },
     {
       "id": "1201",
@@ -473,7 +525,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1261.webp"
       ],
-      "faction": "faction-7"
+      "faction": "faction-7",
+      "outfits": [
+        {
+          "id": "3112611",
+          "en": "Nocturne of Light",
+          "ru": "Ноктюрн бликов",
+          "art": "assets/outfits/3112611.webp",
+          "face": [
+            0.55,
+            0.12,
+            0.145
+          ]
+        }
+      ]
     },
     {
       "id": "1271",
@@ -568,7 +633,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1311.webp"
       ],
-      "faction": "faction-8"
+      "faction": "faction-8",
+      "outfits": [
+        {
+          "id": "3113111",
+          "en": "Chandelier",
+          "ru": "В бликах хрустальной люстры",
+          "art": "assets/outfits/3113111.webp",
+          "face": [
+            0.44,
+            0.17,
+            0.13
+          ]
+        }
+      ]
     },
     {
       "id": "1321",
@@ -606,7 +684,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1331.webp"
       ],
-      "faction": "faction-9"
+      "faction": "faction-9",
+      "outfits": [
+        {
+          "id": "3113311",
+          "en": "Iris of the Shore",
+          "ru": "Ирис у пруда",
+          "art": "assets/outfits/3113311.webp",
+          "face": [
+            0.5,
+            0.29,
+            0.12
+          ]
+        }
+      ]
     },
     {
       "id": "1341",
@@ -682,7 +773,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1371.webp"
       ],
-      "faction": "faction-10"
+      "faction": "faction-10",
+      "outfits": [
+        {
+          "id": "3113711",
+          "en": "Trails of Ink",
+          "ru": "Чёрная тушь",
+          "art": "assets/outfits/3113711.webp",
+          "face": [
+            0.5,
+            0.12,
+            0.12
+          ]
+        }
+      ]
     },
     {
       "id": "1381",
@@ -739,7 +843,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1401.webp"
       ],
-      "faction": "faction-11"
+      "faction": "faction-11",
+      "outfits": [
+        {
+          "id": "3114011",
+          "en": "Sea of Thyme",
+          "ru": "Тимьяновое море",
+          "art": "assets/outfits/3114011.webp",
+          "face": [
+            0.56,
+            0.16,
+            0.12
+          ]
+        }
+      ]
     },
     {
       "id": "1411",
@@ -758,7 +875,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1411.webp"
       ],
-      "faction": "faction-11"
+      "faction": "faction-11",
+      "outfits": [
+        {
+          "id": "3114111",
+          "en": "Tanuki in Broad Daylight",
+          "ru": "Тануки под солнышком",
+          "art": "assets/outfits/3114111.webp",
+          "face": [
+            0.39,
+            0.14,
+            0.13
+          ]
+        }
+      ]
     },
     {
       "id": "1421",
@@ -777,7 +907,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1421.webp"
       ],
-      "faction": "faction-10"
+      "faction": "faction-10",
+      "outfits": [
+        {
+          "id": "3114211",
+          "en": "Culinary Jewel",
+          "ru": "Самородок на кухне",
+          "art": "assets/outfits/3114211.webp",
+          "face": [
+            0.49,
+            0.12,
+            0.15
+          ]
+        }
+      ]
     },
     {
       "id": "1431",
@@ -796,7 +939,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1431.webp"
       ],
-      "faction": "faction-10"
+      "faction": "faction-10",
+      "outfits": [
+        {
+          "id": "3114311",
+          "en": "Touch of Dawnlight",
+          "ru": "Касание рассвета",
+          "art": "assets/outfits/3114311.webp",
+          "face": [
+            0.62,
+            0.16,
+            0.1
+          ]
+        }
+      ]
     },
     {
       "id": "1441",
@@ -815,7 +971,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1441.webp"
       ],
-      "faction": "faction-11"
+      "faction": "faction-11",
+      "outfits": [
+        {
+          "id": "3114411",
+          "en": "White Heart Silhouette",
+          "ru": "Белый фантом",
+          "art": "assets/outfits/3114411.webp",
+          "face": [
+            0.47,
+            0.13,
+            0.11
+          ]
+        }
+      ]
     },
     {
       "id": "1451",
@@ -910,7 +1079,31 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1491.webp"
       ],
-      "faction": "faction-13"
+      "faction": "faction-13",
+      "outfits": [
+        {
+          "id": "3114911",
+          "en": "Afternoon Tea Break",
+          "ru": "Послеобеденный чай",
+          "art": "assets/outfits/3114911.webp",
+          "face": [
+            0.41,
+            0.17,
+            0.14
+          ]
+        },
+        {
+          "id": "3114912",
+          "en": "Delusions in Business",
+          "ru": "Наваждения в деле",
+          "art": "assets/outfits/3114912.webp",
+          "face": [
+            0.43,
+            0.13,
+            0.155
+          ]
+        }
+      ]
     },
     {
       "id": "1501",
@@ -929,7 +1122,31 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1501.webp"
       ],
-      "faction": "faction-13"
+      "faction": "faction-13",
+      "outfits": [
+        {
+          "id": "3115011",
+          "en": "Discordant Note",
+          "ru": "Диссонанс",
+          "art": "assets/outfits/3115011.webp",
+          "face": [
+            0.48,
+            0.17,
+            0.13
+          ]
+        },
+        {
+          "id": "3115012",
+          "en": "Cuteness Loading",
+          "ru": "Милота в загрузке",
+          "art": "assets/outfits/3115012.webp",
+          "face": [
+            0.51,
+            0.17,
+            0.13
+          ]
+        }
+      ]
     },
     {
       "id": "1511",
@@ -948,7 +1165,31 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1511.webp"
       ],
-      "faction": "faction-13"
+      "faction": "faction-13",
+      "outfits": [
+        {
+          "id": "3115111",
+          "en": "Rhapsody's Muse",
+          "ru": "Муза рапсодий",
+          "art": "assets/outfits/3115111.webp",
+          "face": [
+            0.43,
+            0.19,
+            0.11
+          ]
+        },
+        {
+          "id": "3115112",
+          "en": "Heartfelt Support",
+          "ru": "Поддержка в сердечке",
+          "art": "assets/outfits/3115112.webp",
+          "face": [
+            0.55,
+            0.2,
+            0.14
+          ]
+        }
+      ]
     },
     {
       "id": "1521",
@@ -1043,7 +1284,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1561.webp"
       ],
-      "faction": "faction-16"
+      "faction": "faction-16",
+      "outfits": [
+        {
+          "id": "3115611",
+          "en": "Shade of Leisure",
+          "ru": "Тень безмятежности",
+          "art": "assets/outfits/3115611.webp",
+          "face": [
+            0.41,
+            0.13,
+            0.12
+          ]
+        }
+      ]
     },
     {
       "id": "1571",
@@ -1081,7 +1335,42 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1581.webp"
       ],
-      "faction": "faction-16"
+      "faction": "faction-16",
+      "outfits": [
+        {
+          "id": "3115811",
+          "en": "Moonlight Whispers",
+          "ru": "Шёпот под луной",
+          "art": "assets/outfits/3115811.webp",
+          "face": [
+            0.57,
+            0.13,
+            0.05
+          ]
+        },
+        {
+          "id": "3115812",
+          "en": "Seashade Pas Seul",
+          "ru": "Балет бликов",
+          "art": "assets/outfits/3115812.webp",
+          "face": [
+            0.39,
+            0.12,
+            0.115
+          ]
+        },
+        {
+          "id": "3115813",
+          "en": "Moonlight Whispers (Veil)",
+          "ru": "Шёпот под луной (вуаль)",
+          "art": "assets/outfits/3115813.webp",
+          "face": [
+            0.57,
+            0.13,
+            0.05
+          ]
+        }
+      ]
     },
     {
       "id": "1591",
@@ -1100,7 +1389,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1591.webp"
       ],
-      "faction": "faction-16"
+      "faction": "faction-16",
+      "outfits": [
+        {
+          "id": "3115911",
+          "en": "Majestic Wavechaser",
+          "ru": "Аллюр по волнам",
+          "art": "assets/outfits/3115911.webp",
+          "face": [
+            0.61,
+            0.33,
+            0.13
+          ]
+        }
+      ]
     },
     {
       "id": "1601",
@@ -1119,7 +1421,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1601.webp"
       ],
-      "faction": "faction-16"
+      "faction": "faction-16",
+      "outfits": [
+        {
+          "id": "3116011",
+          "en": "Moonlit Promenade",
+          "ru": "Прогулка на закате",
+          "art": "assets/outfits/3116011.webp",
+          "face": [
+            0.57,
+            0.17,
+            0.12
+          ]
+        }
+      ]
     },
     {
       "id": "1611",
@@ -1176,7 +1491,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1631.webp"
       ],
-      "faction": "faction-7"
+      "faction": "faction-7",
+      "outfits": [
+        {
+          "id": "3116311",
+          "en": "Solemnly Impeccable",
+          "ru": "Суровый идеал",
+          "art": "assets/outfits/3116311.webp",
+          "face": [
+            0.51,
+            0.12,
+            0.1
+          ]
+        }
+      ]
     },
     {
       "id": "1641",
@@ -1195,7 +1523,31 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1641.webp"
       ],
-      "faction": "faction-12"
+      "faction": "faction-12",
+      "outfits": [
+        {
+          "id": "3116411",
+          "en": "The Illness Called Life",
+          "ru": "Хроническая жизнь",
+          "art": "assets/outfits/3116411.webp",
+          "face": [
+            0.47,
+            0.12,
+            0.11
+          ]
+        },
+        {
+          "id": "3116412",
+          "en": "Daydream Complex",
+          "ru": "Хроническая мечтательность",
+          "art": "assets/outfits/3116412.webp",
+          "face": [
+            0.47,
+            0.12,
+            0.11
+          ]
+        }
+      ]
     },
     {
       "id": "1661",
@@ -1214,7 +1566,20 @@ globalThis.ZZZ_CATALOG = {
       "icons": [
         "assets/portraits/1661.webp"
       ],
-      "faction": null
+      "faction": null,
+      "outfits": [
+        {
+          "id": "3116611",
+          "en": "Cosmic Beat",
+          "ru": "Космический бит",
+          "art": "assets/outfits/3116611.webp",
+          "face": [
+            0.24,
+            0.16,
+            0.11
+          ]
+        }
+      ]
     }
   ]
 };

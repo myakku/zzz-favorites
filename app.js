@@ -13,6 +13,7 @@ const copy = {
     readError:'Не удалось открыть изображение. Выбери PNG или WebP.', uploaded:'Свой арт действует до перезагрузки.',
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
+    outfit:'Сплэш-арт', original:'Оригинал', customArt:'Загруженное изображение',
     preview:'Предпросмотр коллажа', blank:'СВОБОДНО'
   },
   en:{
@@ -24,6 +25,7 @@ const copy = {
     readError:'Could not open the image. Choose a PNG or WebP.', uploaded:'Custom art lasts until you reload.',
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
+    outfit:'Splash art', original:'Original', customArt:'Uploaded image',
     preview:'Collage preview', blank:'EMPTY'
   }
 };
@@ -51,6 +53,8 @@ const selection = Object.fromEntries(Object.entries(modes).flatMap(([type,{panel
 }))); 
 const adjustments = saved?.adjustments && typeof saved.adjustments === 'object' && !Array.isArray(saved.adjustments)
   ? saved.adjustments : {};
+const outfitSelections = saved?.outfitSelections && typeof saved.outfitSelections === 'object' && !Array.isArray(saved.outfitSelections)
+  ? saved.outfitSelections : {};
 const cropInputs = ['crop-x','crop-y','crop-zoom'].map($);
 const autoFrame = [0,0,100];
 const custom = new Map();
@@ -95,10 +99,18 @@ function characterName(character,language = lang) {
 const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
 
 function persist() {
-  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections})); } catch {}
+}
+function characterKey(element) {
+  return element + ':' + selection[element];
+}
+function selectedOutfit(element) {
+  const character = byId.get(selection[element]);
+  return character?.outfits?.find(outfit=>outfit.id===outfitSelections[characterKey(element)]);
 }
 function cropKey(element) {
-  return element + ':' + selection[element];
+  const variant = custom.has(element) ? 'custom' : selectedOutfit(element)?.id;
+  return characterKey(element) + (variant ? ':' + variant : '');
 }
 function adjustment(element) {
   const values = adjustments[cropKey(element)];
@@ -112,6 +124,15 @@ function renderCropControls() {
   const character = byId.get(selection[active]);
   $('crop-title').textContent = t().crop + ' · ' + (character ? characterName(character) : panelName(active));
   $('crop-fields').disabled = !character;
+  const outfits = character?.outfits ?? [];
+  const uploaded = custom.has(active);
+  $('outfit-control').hidden = !outfits.length && !uploaded;
+  $('outfit').replaceChildren(
+    new Option(t().original,''),
+    ...outfits.map(outfit=>new Option(outfit[lang],outfit.id)),
+    ...(uploaded ? [new Option(t().customArt,'custom')] : [])
+  );
+  $('outfit').value = uploaded ? 'custom' : selectedOutfit(active)?.id ?? '';
   const values = adjustment(active);
   cropInputs.forEach((input,index)=>{input.value=values[index]});
   $('crop-reset').disabled = values.every((value,index)=>value===autoFrame[index]);
@@ -136,7 +157,13 @@ function imageFrom(src) {
   }
   return imageCache.get(src);
 }
-async function resolveArt(character) {
+async function resolveArt(character,outfit) {
+  if (outfit) {
+    try {
+      const image = await imageFrom(outfit.art);
+      return {image,face:outfit.face ?? inferCrop(image)};
+    } catch { return null; }
+  }
   for (const src of character.art) {
     try {
       const image = await imageFrom(src);
@@ -423,7 +450,7 @@ async function paint() {
     const [id] = panel;
     const character = byId.get(selection[id]);
     const [art,icon] = await Promise.all([
-      custom.get(id) ?? (character ? resolveArt(character) : null), loadBadge(panel)
+      custom.get(id) ?? (character ? resolveArt(character,selectedOutfit(id)) : null), loadBadge(panel)
     ]);
     return {art,icon,character};
   })).then(results => {
@@ -530,6 +557,7 @@ function renderPicker() {
 }
 function localize() {
   document.documentElement.lang = lang;
+  $('outfit-label').textContent = t().outfit;
   const height = modes[mode].height ?? 1080;
   if (canvas.height !== height) canvas.height = height;
   canvas.parentElement.style.aspectRatio = canvas.width + ' / ' + canvas.height;
@@ -589,6 +617,17 @@ $('crop-reset').onclick=()=>{
   renderCropControls();
   paint();
 };
+$('outfit').onchange=()=>{
+  const value = $('outfit').value;
+  if (value === 'custom') return;
+  custom.delete(active);
+  if (value) outfitSelections[characterKey(active)] = value;
+  else delete outfitSelections[characterKey(active)];
+  actionMessage='';
+  persist();
+  renderCropControls();
+  paint();
+};
 $('clear').onclick=()=>{
   selection[active]=null;
   custom.delete(active);
@@ -605,14 +644,16 @@ $('file').onchange=async ()=>{
   if (!file) return;
   const id = active;
   const selected = selection[id];
+  const outfit = selectedOutfit(id);
   const uploadMode = mode;
   const url = URL.createObjectURL(file);
   try {
     if (!['image/png','image/webp'].includes(file.type)) throw new Error('Unsupported art');
     const image = await imageFrom(url);
-    if (selection[id]!==selected) return;
+    if (selection[id]!==selected || selectedOutfit(id)!==outfit) return;
     custom.set(id,{image});
     if (uploadMode===mode) {
+      if (id===active) renderCropControls();
       actionMessage='uploaded';
       paint();
     }
