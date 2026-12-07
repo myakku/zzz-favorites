@@ -30,6 +30,9 @@ const copy = {
 const $ = id => document.getElementById(id);
 const canvas = $('poster');
 const ctx = canvas.getContext('2d');
+const artCanvas = document.createElement('canvas');
+const artContext = artCanvas.getContext('2d',{willReadFrequently:true});
+let artLuminance = new Float32Array(0);
 const layout = {margin:21,gap:12,top:21,footer:49,radius:31};
 const key = 'zzz-favorites-v1';
 let saved;
@@ -52,6 +55,16 @@ const cropInputs = ['crop-x','crop-y','crop-zoom'].map($);
 const autoFrame = [0,0,100];
 const custom = new Map();
 const cropCache = new WeakMap();
+// Face center and width, as fractions of the original splash image.
+const splashFaces = {
+  1011:[.68,.12,.11], 1031:[.77,.15,.13], 1071:[.58,.16,.12],
+  1091:[.50,.20,.10], 1101:[.52,.21,.11], 1141:[.52,.16,.10],
+  1191:[.61,.14,.10], 1241:[.53,.14,.12], 1291:[.64,.12,.10],
+  1311:[.44,.14,.10], 1371:[.57,.12,.10], 1381:[.51,.13,.11],
+  1411:[.55,.28,.10], 1431:[.52,.17,.10], 1511:[.69,.22,.11],
+  1561:[.54,.18,.11], 1581:[.51,.12,.05], 1601:[.59,.22,.11],
+  1641:[.35,.16,.10]
+};
 const imageCache = new Map();
 let paintVersion = 0;
 let ready = false;
@@ -118,7 +131,8 @@ async function resolveArt(character) {
   for (const src of character.art) {
     try {
       const image = await imageFrom(src);
-      return {image, portrait:character.icons.includes(src)};
+      const portrait = character.icons.includes(src);
+      return {image, face:portrait ? [.5,.42,.49] : splashFaces[character.id] ?? inferCrop(image)};
     } catch {}
   }
   return null;
@@ -201,10 +215,9 @@ function inferCrop(img) {
   }
   const bodyX = total ? weighted/total : w*.5;
   const face = faceCandidate(data,w,h,top,bottom,bodyX);
-  const baseZoom = .72*h/(bottom-top);
   const crop = face
-    ? [face[0],face[1],Math.min(1.05,baseZoom,130*h/(1080*1.07*face[2]))]
-    : [bodyX/w,(focusY+.5)/h,Math.min(.9,baseZoom)];
+    ? [face[0],face[1],face[2]/w]
+    : [bodyX/w,(focusY+.5)/h,(bottom-top)*.12/w];
   cropCache.set(img,crop);
   return crop;
 }
@@ -221,50 +234,125 @@ function panelBounds(index) {
   };
 }
 
+function drawSplash(image, left, top, scale, panel) {
+  const {x,y,width,height} = panel;
+  const pixelHeight = Math.ceil(height);
+  if (artCanvas.width !== width || artCanvas.height !== pixelHeight) {
+    artCanvas.width = width;
+    artCanvas.height = pixelHeight;
+  }
+  const size = width*pixelHeight;
+  if (artLuminance.length < size) artLuminance = new Float32Array(size);
+  artContext.clearRect(0,0,width,pixelHeight);
+  artContext.imageSmoothingQuality = 'high';
+  artContext.drawImage(image,left-x,top-y,image.naturalWidth*scale,image.naturalHeight*scale);
+
+  const frame = artContext.getImageData(0,0,width,pixelHeight);
+  const pixels = frame.data;
+  for (let i=0,p=0;i<size;i++,p+=4) {
+    artLuminance[i] = .2126*pixels[p]+.7152*pixels[p+1]+.0722*pixels[p+2];
+  }
+  for (let i=0,p=0;i<size;i++,p+=4) {
+    if (!pixels[p+3]) continue;
+    const light = artLuminance[i];
+    let detail = 0;
+    if (i>=width && i<size-width && i%width!==0 && i%width!==width-1) {
+      // Weight by neighboring opacity to avoid sharpening the transparent silhouette.
+      detail = ((light-artLuminance[i-1])*pixels[p-1]+(light-artLuminance[i+1])*pixels[p+7]+
+        (light-artLuminance[i-width])*pixels[p-width*4+3]+(light-artLuminance[i+width])*pixels[p+width*4+3])/1020;
+      detail = Math.max(-7,Math.min(7,detail*.2));
+    }
+    for (let channel=0;channel<3;channel++) {
+      pixels[p+channel] = light+(pixels[p+channel]-light)*1.08+detail;
+    }
+  }
+  artContext.putImageData(frame,0,0);
+  ctx.drawImage(artCanvas,x,y);
+}
+
 function drawPanel(index, art, icon) {
   const [id,,,color] = panels()[index];
-  const {x,y,width,height} = panelBounds(index);
+  const panel = panelBounds(index);
+  const {x,y,width,height} = panel;
   const compact = modes[mode].rows.length > 1;
   ctx.save();
   ctx.beginPath();
   ctx.roundRect(x,y,width,height,compact ? 20 : layout.radius);
   ctx.clip();
-  ctx.fillStyle = '#242325';
+  ctx.fillStyle = '#191922';
   ctx.fillRect(x,y,width,height);
-  const gradient = ctx.createLinearGradient(x,y,x+width,y+height);
-  gradient.addColorStop(0,color+'c4');
-  gradient.addColorStop(.52,color+'77');
-  gradient.addColorStop(1,'#151517d9');
+  const gradient = ctx.createLinearGradient(0,y,0,y+height);
+  gradient.addColorStop(0,'#222230');
+  gradient.addColorStop(.22,color+'b5');
+  gradient.addColorStop(.46,color+'ef');
+  gradient.addColorStop(.73,color+'8f');
+  gradient.addColorStop(1,'#181821');
   ctx.fillStyle = gradient;
   ctx.fillRect(x,y,width,height);
 
   const character = byId.get(selection[id]);
   if (art) {
-    const {image,portrait} = art;
+    const {image,face} = art;
     const [panX,panY,zoomPercent] = adjustment(id);
-    const [anchorX,anchorY,zoom] = portrait ? [.5,.36,.91] : inferCrop(image);
-    const scale = height*zoom*zoomPercent/100/image.naturalHeight;
+    const [anchorX,anchorY,faceWidth] = face ?? inferCrop(image);
+    const faceScale = width*.49/(image.naturalWidth*faceWidth);
+    const scale = Math.min(height*3.5/image.naturalHeight,faceScale)*zoomPercent/100;
     const panScale = compact ? .65 : 1;
     ctx.imageSmoothingQuality='high';
     ctx.shadowColor='#08080966';
     ctx.shadowBlur=18;
-    ctx.drawImage(image,x+width*.5+panX*panScale-image.naturalWidth*scale*anchorX,
-      y+height*.48+panY*panScale-image.naturalHeight*scale*anchorY,
-      image.naturalWidth*scale,image.naturalHeight*scale);
+    drawSplash(image,x+width*.5+panX*panScale-image.naturalWidth*scale*anchorX,
+      y+height*(compact ? .50 : .46)+panY*panScale-image.naturalHeight*scale*anchorY,
+      scale,panel);
     ctx.shadowBlur=0;
+    const headerFade = ctx.createLinearGradient(0,y,0,y+height*.36);
+    headerFade.addColorStop(0,'#1c1c26d9');
+    headerFade.addColorStop(.48,'#1c1c2670');
+    headerFade.addColorStop(1,'#1c1c2600');
+    ctx.fillStyle = headerFade;
+    ctx.fillRect(x,y,width,height*.36);
   }
-  const shade = ctx.createLinearGradient(0,y+height*.67,0,y+height);
-  shade.addColorStop(0,'#10101300');
-  shade.addColorStop(1,'#101013f5');
+  const fadeStart = y+height*.58;
+  const shade = ctx.createLinearGradient(0,fadeStart,0,y+height);
+  shade.addColorStop(0,'#17172000');
+  shade.addColorStop(.62,'#17172061');
+  shade.addColorStop(1,'#171720f5');
   ctx.fillStyle=shade;
-  ctx.fillRect(x,y+height*.67,width,height*.33);
+  ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
 
-  const inset = compact ? 12 : 16;
-  const badgeSize = compact ? 34 : 43;
-  const labelX = x+inset+(icon ? badgeSize+8 : 0);
-  const maxLabel = x+width-inset-labelX-6;
-  ctx.font = '700 '+(compact ? 21 : 24)+'px system-ui';
-  ctx.textAlign = 'left';
+  const centerX = x+width/2;
+  const radius = compact ? 43 : 59;
+  const badgeCenter = y+height*(compact ? .135 : .143);
+  const factionBadge = mode === 'factions';
+  if (icon) {
+    const glow = ctx.createRadialGradient(centerX,badgeCenter,0,centerX,badgeCenter,width*.61);
+    glow.addColorStop(0,color+'df');
+    glow.addColorStop(.45,color+'81');
+    glow.addColorStop(1,color+'00');
+    ctx.fillStyle = glow;
+    ctx.fillRect(x,y,width,badgeCenter-y+width*.61);
+    ctx.save();
+    if (factionBadge) {
+      ctx.shadowColor = '#080711e0';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 3;
+    } else {
+      ctx.beginPath();
+      ctx.arc(centerX,badgeCenter,radius,0,Math.PI*2);
+      ctx.fillStyle = '#181821';
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    const scale = radius*(factionBadge ? 1.65 : 1.44)/Math.max(icon.naturalWidth,icon.naturalHeight);
+    const w=icon.naturalWidth*scale, h=icon.naturalHeight*scale;
+    ctx.drawImage(icon,centerX-w/2,badgeCenter-h/2,w,h);
+    ctx.restore();
+  }
+  const maxLabel = width-34;
+  ctx.font = '650 '+(compact ? 18 : 23)+'px system-ui';
+  ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const lines = [''];
   for (const word of panelName(id).split(' ')) {
@@ -273,24 +361,25 @@ function drawPanel(index, art, icon) {
     if (lines[last] && ctx.measureText(joined).width > maxLabel) lines.push(word);
     else lines[last] = joined;
   }
-  const lineHeight = compact ? 22 : 26;
-  const badgeHeight = Math.max(badgeSize+8,lines.length*lineHeight+10);
+  const lineHeight = compact ? 20 : 25;
+  const labelTop = badgeCenter + (icon ? radius+(factionBadge ? 4 : 9) : 0);
+  const labelHeight = lines.length*lineHeight+8;
   const labelWidth = Math.min(maxLabel,Math.max(...lines.map(line=>ctx.measureText(line).width)));
   ctx.beginPath();
-  ctx.roundRect(x+inset-4,y+inset-4,labelX-x-inset+labelWidth+16,badgeHeight,11);
-  ctx.fillStyle = '#19191aee';
+  ctx.roundRect(centerX-labelWidth/2-8,labelTop,labelWidth+16,labelHeight,8);
+  ctx.fillStyle = '#1919228c';
   ctx.fill();
-  const badgeCenter = y+inset-4+badgeHeight/2;
-  if (icon) {
-    const scale = (badgeSize-2)/Math.max(icon.naturalWidth,icon.naturalHeight);
-    const w=icon.naturalWidth*scale, h=icon.naturalHeight*scale;
-    ctx.drawImage(icon,x+inset+(badgeSize-w)/2,badgeCenter-h/2,w,h);
-  }
-  ctx.fillStyle = '#fcfaf0';
-  lines.forEach((line,i)=>ctx.fillText(line,labelX,badgeCenter+(i-(lines.length-1)/2)*lineHeight,maxLabel));
+  ctx.save();
+  ctx.shadowColor = '#101015d9';
+  ctx.shadowBlur = 5;
+  ctx.shadowOffsetY = 1;
+  ctx.fillStyle = '#f1eff2';
+  lines.forEach((line,i)=>ctx.fillText(line,centerX,labelTop+4+(i+.5)*lineHeight,maxLabel));
+  ctx.restore();
 
   ctx.textAlign = 'center';
   ctx.font = '750 '+(compact ? 24 : 30)+'px system-ui';
+  ctx.fillStyle = '#fcfaf0';
   const name = characterName(character);
   ctx.fillText(art ? name : character ? name+' · '+t().failed : t().blank,
     x+width/2,y+height-(compact ? 24 : 36),width-24);
