@@ -39,7 +39,10 @@ const layout = {margin:21,gap:12,top:21,footer:49,radius:31};
 const key = 'zzz-favorites-v1';
 let saved;
 try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
-let lang = saved?.lang === 'en' ? 'en' : 'ru';
+const preferredLanguage = navigator.language?.split('-')[0].toLowerCase();
+let lang = saved?.lang === 'ru' || saved?.lang === 'en'
+  ? saved.lang
+  : preferredLanguage === 'ru' ? 'ru' : 'en';
 const savedMode = saved?.mode === 'seasons' ? 'factions' : saved?.mode;
 let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
