@@ -13,7 +13,7 @@ const copy = {
     readError:'Не удалось открыть изображение. Выбери PNG или WebP.', uploaded:'Свой арт действует до перезагрузки.',
     selected:(n,total)=>'Выбрано ' + n + ' из ' + total, detail:(name,n)=>name + ' · ' + n + ' в каталоге',
     crop:'Настроить кадр', cropX:'Влево / вправо', cropY:'Вверх / вниз', cropZoom:'Масштаб', cropReset:'Вернуть автокадр',
-    form:'Форма', outfit:'Сплэш-арт', original:'Оригинал', customArt:'Загруженное изображение',
+    form:'Форма', outfit:'Сплэш-арт', original:'Оригинал', customArt:'Загруженное изображение', showNames:'Показывать имена персонажей',
     preview:'Предпросмотр коллажа', blank:'СВОБОДНО'
   },
   en:{
@@ -25,7 +25,7 @@ const copy = {
     readError:'Could not open the image. Choose a PNG or WebP.', uploaded:'Custom art lasts until you reload.',
     selected:(n,total)=>n + ' of ' + total + ' selected', detail:(name,n)=>name + ' · ' + n + ' in the catalog',
     crop:'Adjust framing', cropX:'Left / right', cropY:'Up / down', cropZoom:'Zoom', cropReset:'Reset to auto',
-    form:'Form', outfit:'Splash art', original:'Original', customArt:'Uploaded image',
+    form:'Form', outfit:'Splash art', original:'Original', customArt:'Uploaded image', showNames:'Show character names',
     preview:'Collage preview', blank:'EMPTY'
   }
 };
@@ -43,6 +43,7 @@ const preferredLanguage = navigator.language?.split('-')[0].toLowerCase();
 let lang = saved?.lang === 'ru' || saved?.lang === 'en'
   ? saved.lang
   : preferredLanguage === 'ru' ? 'ru' : 'en';
+let showNames = saved?.showNames === true;
 const savedMode = saved?.mode === 'seasons' ? 'factions' : saved?.mode;
 let mode = Object.hasOwn(modes,savedMode) ? savedMode : 'elements';
 const savedActive = saved?.activeByMode ?? {elements:saved?.active};
@@ -106,7 +107,7 @@ function characterName(character,language = lang) {
 const matchName = value => value.toLocaleLowerCase().normalize('NFKC').replaceAll('ё','е');
 
 function persist() {
-  try { localStorage.setItem(key,JSON.stringify({lang,mode,active,activeByMode,selection,adjustments,outfitSelections,formSelections})); } catch {}
+  try { localStorage.setItem(key,JSON.stringify({lang,showNames,mode,active,activeByMode,selection,adjustments,outfitSelections,formSelections})); } catch {}
 }
 function characterKey(element) {
   return element + ':' + selection[element];
@@ -454,8 +455,10 @@ function drawPanel(index, art, icon) {
   ctx.font = '750 '+(compact ? 24 : 30)+'px system-ui';
   ctx.fillStyle = '#fcfaf0';
   const name = characterName(character);
-  ctx.fillText(art ? name : character ? name+' · '+t().failed : t().blank,
-    x+width/2,y+height-(compact ? 24 : 36),width-24);
+  if (showNames || !art) {
+    ctx.fillText(art ? name : character ? name+' · '+t().failed : t().blank,
+      x+width/2,y+height-(compact ? 24 : 36),width-24);
+  }
   ctx.restore();
 }
 function updateStatus() {
@@ -579,6 +582,8 @@ function renderPicker() {
 }
 function localize() {
   document.documentElement.lang = lang;
+  $('show-names-label').textContent = t().showNames;
+  $('show-names').checked = showNames;
   $('form-label').textContent = t().form;
   $('outfit-label').textContent = t().outfit;
   const height = modes[mode].height ?? 1080;
@@ -704,6 +709,11 @@ document.querySelectorAll('[data-lang]').forEach(button=>{
     localize();
   };
 });
+$('show-names').onchange=()=>{
+  showNames=$('show-names').checked;
+  persist();
+  paint();
+};
 $('download').onclick=()=>{
   if (!ready || exporting) return;
   exporting=true;
