@@ -426,32 +426,34 @@ function drawPanel(index, art, icon) {
     ctx.drawImage(icon,centerX-w/2,badgeCenter-h/2,w,h);
     ctx.restore();
   }
-  const maxLabel = width-34;
-  ctx.font = '650 '+(compact ? 18 : 23)+'px system-ui';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const lines = [''];
-  for (const word of posterPanelName(id).split(' ')) {
-    const last = lines.length-1;
-    const joined = lines[last] ? lines[last]+' '+word : word;
-    if (lines[last] && ctx.measureText(joined).width > maxLabel) lines.push(word);
-    else lines[last] = joined;
+  if (mode !== 'elements') {
+    const maxLabel = width-34;
+    ctx.font = '650 '+(compact ? 18 : 23)+'px system-ui';
+    const lines = [''];
+    for (const word of posterPanelName(id).split(' ')) {
+      const last = lines.length-1;
+      const joined = lines[last] ? lines[last]+' '+word : word;
+      if (lines[last] && ctx.measureText(joined).width > maxLabel) lines.push(word);
+      else lines[last] = joined;
+    }
+    const lineHeight = compact ? 20 : 25;
+    const labelTop = badgeCenter + (icon ? radius+(factionBadge ? 4 : 9) : 0);
+    const labelHeight = lines.length*lineHeight+8;
+    const labelWidth = Math.min(maxLabel,Math.max(...lines.map(line=>ctx.measureText(line).width)));
+    ctx.beginPath();
+    ctx.roundRect(centerX-labelWidth/2-8,labelTop,labelWidth+16,labelHeight,8);
+    ctx.fillStyle = '#1919228c';
+    ctx.fill();
+    ctx.save();
+    ctx.shadowColor = '#101015d9';
+    ctx.shadowBlur = 5;
+    ctx.shadowOffsetY = 1;
+    ctx.fillStyle = '#f1eff2';
+    lines.forEach((line,i)=>ctx.fillText(line,centerX,labelTop+4+(i+.5)*lineHeight,maxLabel));
+    ctx.restore();
   }
-  const lineHeight = compact ? 20 : 25;
-  const labelTop = badgeCenter + (icon ? radius+(factionBadge ? 4 : 9) : 0);
-  const labelHeight = lines.length*lineHeight+8;
-  const labelWidth = Math.min(maxLabel,Math.max(...lines.map(line=>ctx.measureText(line).width)));
-  ctx.beginPath();
-  ctx.roundRect(centerX-labelWidth/2-8,labelTop,labelWidth+16,labelHeight,8);
-  ctx.fillStyle = '#1919228c';
-  ctx.fill();
-  ctx.save();
-  ctx.shadowColor = '#101015d9';
-  ctx.shadowBlur = 5;
-  ctx.shadowOffsetY = 1;
-  ctx.fillStyle = '#f1eff2';
-  lines.forEach((line,i)=>ctx.fillText(line,centerX,labelTop+4+(i+.5)*lineHeight,maxLabel));
-  ctx.restore();
 
   ctx.textAlign = 'center';
   ctx.font = '750 '+(compact ? 24 : 30)+'px system-ui';
