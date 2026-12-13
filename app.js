@@ -386,13 +386,15 @@ function drawPanel(index, art, icon) {
     ctx.fillStyle = headerFade;
     ctx.fillRect(x,y,width,height*.36);
   }
-  const fadeStart = y+height*.58;
-  const shade = ctx.createLinearGradient(0,fadeStart,0,y+height);
-  shade.addColorStop(0,'#17172000');
-  shade.addColorStop(.62,'#17172061');
-  shade.addColorStop(1,'#171720f5');
-  ctx.fillStyle=shade;
-  ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
+  if (showNames || !art) {
+    const fadeStart = y+height*.58;
+    const shade = ctx.createLinearGradient(0,fadeStart,0,y+height);
+    shade.addColorStop(0,'#17172000');
+    shade.addColorStop(.62,'#17172061');
+    shade.addColorStop(1,'#171720f5');
+    ctx.fillStyle=shade;
+    ctx.fillRect(x,fadeStart,width,y+height-fadeStart);
+  }
 
   const centerX = x+width/2;
   const radius = compact ? 43 : 59;
