@@ -30,6 +30,16 @@ const copy = {
   }
 };
 const $ = id => document.getElementById(id);
+const cardFont = '"Exo 2", system-ui, sans-serif';
+const cardFontText = [
+  ...catalog.flatMap(character=>[character.ru,character.en]),
+  ...Object.values(modes).flatMap(({panels})=>panels.flatMap(panel=>panel.slice(1,3))),
+  ...Object.values(copy).flatMap(labels=>[labels.blank,labels.failed])
+].join(' ');
+const cardFontsReady = Promise.all([
+  document.fonts.load('600 18px "Exo 2"',cardFontText),
+  document.fonts.load('700 24px "Exo 2"',cardFontText)
+]).catch(()=>null);
 const canvas = $('poster');
 const ctx = canvas.getContext('2d');
 const artCanvas = document.createElement('canvas');
@@ -430,7 +440,7 @@ function drawPanel(index, art, icon) {
   ctx.textBaseline = 'middle';
   if (mode !== 'elements') {
     const maxLabel = width-34;
-    ctx.font = '650 '+(compact ? 18 : 23)+'px system-ui';
+    ctx.font = '600 '+(compact ? 18 : 23)+'px '+cardFont;
     const lines = [''];
     for (const word of posterPanelName(id).split(' ')) {
       const last = lines.length-1;
@@ -456,7 +466,7 @@ function drawPanel(index, art, icon) {
   }
 
   ctx.textAlign = 'center';
-  ctx.font = '750 '+(compact ? 24 : 30)+'px system-ui';
+  ctx.font = '700 '+(compact ? 24 : 30)+'px '+cardFont;
   ctx.fillStyle = '#fcfaf0';
   const name = characterName(character);
   if (showNames || !art) {
@@ -475,6 +485,8 @@ async function paint() {
   const epoch = ++paintVersion;
   ready = false;
   updateStatus();
+  await cardFontsReady;
+  if (epoch !== paintVersion) return;
   await Promise.all(panels().map(async panel => {
     const [id] = panel;
     const character = byId.get(selection[id]);
